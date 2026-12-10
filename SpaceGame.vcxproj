@@ -155,9 +155,6 @@
     <ClInclude Include="Transform2D.h" />
     <ClInclude Include="VectorUtils.h" />
   </ItemGroup>
-  <ItemGroup>
-    <ResourceCompile Include="SpaceGame.rc" />
-  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
