@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="SpaceGame.vcxproj" Id="04f16b6b-8e10-42b6-9506-477109f4e7c0" />
+</Solution>
