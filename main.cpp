@@ -1,10 +1,6 @@
 #include <raylib.h>
 #include <cmath>
 
-#include "VectorUtils.h"
-#include "MathUtils.h"
-#include "Transform2D.h"
-#include "Definitions.h"
 #include "ParticleHandler.h"
 #include "Ship.h"
 
@@ -23,11 +19,13 @@ int main() {
 
 
 		// Handle Input //
-		if (IsKeyDown(KEY_W)) player.applyThrust(dt, particles);
+		if (IsKeyDown(KEY_W)) {
+			player.applyThrust(dt, particles);
+		} else {
+			player.resetExhaustTimer();
+		}
 		if (IsKeyDown(KEY_A)) player.applyCCWRotation(dt);
 		if (IsKeyDown(KEY_D)) player.applyCWRotation(dt);
-
-		if (IsKeyReleased(KEY_W)) player.resetExhaustTimer();
 
 		// Update // 
 		player.update(dt);

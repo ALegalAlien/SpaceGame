@@ -87,7 +87,7 @@ void Ship::createExhaust(Vector2 forward, float dt, ParticleHandler& particles) 
 		Vector2 start = exhaustPort - forward * td.exhaustSpeed * sinceSpawn; // Since spawn allows for multiple thrust trails made during the same frame to be offset based on timing
 		Vector2 exhaustV = velocity - forward * td.exhaustSpeed;
 
-		particles.spawn(td, Transform2D::make(start, orientation, td.scale), exhaustV, defPointer->wrapThreshold);
+		particles.spawn(td.particleDefinition, Transform2D::make(start, orientation, td.particleDefinition.scale), exhaustV, defPointer->wrapThreshold);
 	}
 }
 

@@ -15,9 +15,27 @@ struct ParticleDefinition {
 	std::vector<Vector2> mesh; // Local space, triangles (3 each)
 };
 
-struct ThrustTrailDefinition : ParticleDefinition {
+
+struct ThrustTrailDefinition {
 	float exhaustSpeed; // backward speed relative to the ship
 	float spawnInterval; // seconds between generation - must be greater than 0
+
+	ParticleDefinition particleDefinition;
+};
+
+// Projectile Definitions // 
+
+struct ProjectileDefinition {
+	float scale;
+	Color c;
+	float thrust = 0.0f;
+	bool guidance = false;
+	float guidanceStrength = 0.0f;
+	float drag = 0.0f;
+	float projectileEjectionSpeed; // relative to the ship
+	float spawnInterval; // seconds between generation - must be greater than 0;
+
+	std::vector<Vector2> mesh;
 };
 
 //Ship Definitions
@@ -31,16 +49,21 @@ struct ShipDefinition {
 	float drag;                // drag factor
 	float turnSpeed;           // radians per second
 
-	std::vector<Vector2> mesh; // Local Space,  stores as triangles (3 each)
-
 	Vector2 thrustOutPos;
 	const ThrustTrailDefinition& thrustDef;
+
+	std::vector<Vector2> mesh; // Local Space,  stores as triangles (3 each)
+
 };
 
 
 // Definition Function Declarations
 namespace ThrustTrails {
 	const ThrustTrailDefinition& baseThrustTrail();
+}
+
+namespace Projectiles {
+	const ProjectileDefinition& baseProjectile();
 }
 
 namespace Ships {

@@ -1,7 +1,7 @@
 #pragma once
 #include "Transform2D.h"
 #include "Definitions.h"
-
+#include <vector>
 
 struct Particle {
 	Transform2D t;

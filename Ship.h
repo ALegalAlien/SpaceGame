@@ -29,6 +29,8 @@ public:
 
 	void resetExhaustTimer();
 
+	void shootProjectile(float dt, ParticleHandler& particles);
+
 private:
 	Vector2 forwardVector() const;
 

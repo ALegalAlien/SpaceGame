@@ -143,6 +143,7 @@
     <ClCompile Include="main.cpp" />
     <ClCompile Include="MathUtils.cpp" />
     <ClCompile Include="ParticleHandler.cpp" />
+    <ClCompile Include="ProjectileHandler.cpp" />
     <ClCompile Include="Ship.cpp" />
     <ClCompile Include="Transform2D.cpp" />
   </ItemGroup>
@@ -150,6 +151,7 @@
     <ClInclude Include="Definitions.h" />
     <ClInclude Include="MathUtils.h" />
     <ClInclude Include="ParticleHandler.h" />
+    <ClInclude Include="ProjectileHandler.h" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="Ship.h" />
     <ClInclude Include="Transform2D.h" />
