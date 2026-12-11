@@ -29,13 +29,14 @@ namespace ThrustTrails {
 namespace Projectiles {
 	const ProjectileDefinition& baseProjectile() {
 		static const ProjectileDefinition p = {
-			.scale = 5.0f,
+			.scale = 25.0f,
 			.c = RED,
-			.projectileEjectionSpeed = 200.0f,
+			.projectileEjectionSpeed = 1000.f,
 			.spawnInterval = 0.2f,
+			.lifetime = 20.0f,
 			.mesh = { 
-				{ 0.1f,0.0f },{ -0.1f,0.0f },{ 0.0f,0.5f },
-				{ 0.1f,0.2f },{ -0.1f,0.2f },{ 0.0f,1.0f }
+				{ 0.0f,-0.5f },{ -0.2f,0.0f },{ 0.2f,0.0f },
+				{ 0.0f,-1.0f },{ -0.2f,-0.2f },{ 0.2f,-0.2f }
 			}
 
 		};
@@ -43,10 +44,6 @@ namespace Projectiles {
 		return p;
 	}
 }
-
-
-
-
 
 namespace Ships {
 
@@ -61,6 +58,8 @@ namespace Ships {
 			.turnSpeed = 2.0f * PI,
 			.thrustOutPos = { 0.0f, 0.5f },
 			.thrustDef = ThrustTrails::baseThrustTrail(),
+			.projectileSpawnPos = { 0.0f,-1.0f },
+			.projectileDef = Projectiles::baseProjectile(),
 			.mesh = {
 				{ 0.0f,-1.0f },{ 0.0f,0.5f },{ 1.0f, 1.0f },
 				{ -1.0f,1.0f },{ 0.0f,0.5f },{ 0.0f,-1.0f }

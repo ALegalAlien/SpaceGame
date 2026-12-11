@@ -4,16 +4,17 @@
 #include <vector>
 
 struct Projectile {
-	Transform t;
+	Transform2D t;
 	Vector2 velocity;
 	bool collided = false;
+	float age = 0.0f;
 	
 	const ProjectileDefinition* pDef;
 };
 
 class ProjectileHandler {
 public:
-	void spawn(Transform2D t, Vector2 velocity, Vector2 thrust, const ProjectileDefinition& def);
+	void spawn(Transform2D t, Vector2 velocity, const ProjectileDefinition& def);
 
 	void update(float dt);
 

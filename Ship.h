@@ -5,6 +5,7 @@
 
 struct ShipDefinition;
 class ParticleHandler;
+class ProjectileHandler;
 
 class Ship {
 public:
@@ -28,8 +29,11 @@ public:
 	void applyCWRotation(float dt);
 
 	void resetExhaustTimer();
+	void updateProjectileTimer(float dt);
 
-	void shootProjectile(float dt, ParticleHandler& particles);
+	void shootProjectile(float dt, ProjectileHandler& projectiles);
+
+	Vector2 getVelocity() const;
 
 private:
 	Vector2 forwardVector() const;
@@ -47,8 +51,9 @@ private:
 	const ShipDefinition* defPointer;
 	Vector2 position;
 	Vector2 velocity = { 0.0f, 0.0f };
-	float orientation = 0;
-	float exhaustSpawnTimer = 0;
+	float orientation = 0.0f;
+	float exhaustSpawnTimer = 0.0f;
+	float projectileSpawnTimer = 0.0f;
 
 
 	mutable std::vector<Vector2> worldVerts; // Stores location of ship vertices in worldspace

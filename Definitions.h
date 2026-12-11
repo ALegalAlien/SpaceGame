@@ -28,17 +28,18 @@ struct ThrustTrailDefinition {
 struct ProjectileDefinition {
 	float scale;
 	Color c;
-	float thrust = 0.0f;
+	Vector2 thrust = { 0.0f, 0.0f};
 	bool guidance = false;
 	float guidanceStrength = 0.0f;
-	float drag = 0.0f;
+	float drag = 1.0f;             // Drag is effectively 0 when set to 1
 	float projectileEjectionSpeed; // relative to the ship
-	float spawnInterval; // seconds between generation - must be greater than 0;
+	float spawnInterval;           // seconds between generation - must be greater than 0;
+	float lifetime;
 
 	std::vector<Vector2> mesh;
 };
 
-//Ship Definitions
+//Ship Definitions //
 
 struct ShipDefinition {
 	float mass;                // in kg
@@ -51,6 +52,9 @@ struct ShipDefinition {
 
 	Vector2 thrustOutPos;
 	const ThrustTrailDefinition& thrustDef;
+
+	Vector2 projectileSpawnPos;
+	const ProjectileDefinition& projectileDef;
 
 	std::vector<Vector2> mesh; // Local Space,  stores as triangles (3 each)
 

@@ -9,6 +9,7 @@
 #include "ParticleHandler.h"
 #include "MathUtils.h"
 #include "VectorUtils.h"
+#include "ProjectileHandler.h"
 
 Ship::Ship(const ShipDefinition& shipDef, Vector2 position) : defPointer(&shipDef), position(position) { assert(defPointer->thrustDef.spawnInterval >= .05f); }
 
@@ -71,9 +72,35 @@ void Ship::applyCWRotation(float dt) {
 }
 
 void Ship::resetExhaustTimer() { exhaustSpawnTimer = 0; }
+void Ship::updateProjectileTimer(float dt) {
+	if (projectileSpawnTimer + dt > 0) projectileSpawnTimer = 0;
+	else projectileSpawnTimer += dt;
+}
 
-
+Vector2 Ship::getVelocity() const {
+	return velocity;
+}
 Vector2 Ship::forwardVector() const { return { std::sin(orientation), -std::cos(orientation) }; } // Forward direction is PI / 2 off from ship appearnce
+
+void Ship::shootProjectile(float dt, ProjectileHandler& projectiles) {
+	Vector2 forward = forwardVector();
+	const ProjectileDefinition& pd = defPointer->projectileDef;
+	const Transform2D shipT = transform();
+	const Vector2 projectileSpawnPos = shipT.apply(defPointer->projectileSpawnPos);
+	if (projectileSpawnTimer < 0) {
+		projectileSpawnTimer += dt;
+	}
+
+	while (projectileSpawnTimer >= 0) {
+		projectileSpawnTimer -= pd.spawnInterval;
+		float sinceSpawn = projectileSpawnTimer + pd.spawnInterval;
+		Vector2 start = projectileSpawnPos - forward * pd.projectileEjectionSpeed * sinceSpawn; // Since spawn allos for multiple projectiles in a single frame to be offset
+		Vector2 projectileV = velocity + forward * pd.projectileEjectionSpeed;
+
+		projectiles.spawn(Transform2D::make(start, orientation, pd.scale), projectileV, pd);
+	}
+
+}
 
 void Ship::createExhaust(Vector2 forward, float dt, ParticleHandler& particles) {
 	const ThrustTrailDefinition& td = defPointer->thrustDef;
